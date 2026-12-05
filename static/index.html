@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snaplink</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Snaplink</h1>
+  <p class="sub">Shorten a link, name it yourself, and see who opens it.</p>
+  <p class="lede">Snaplink turns long web addresses into short links you can actually remember. Pick your own name, like <b>/my-portfolio</b>, share it anywhere, and watch how many people open it. No account needed.</p>
+
+  <form id="f" class="card stack">
+    <h2>Make a short link</h2>
+    <input id="u" placeholder="Paste your long link" aria-label="Long link" required>
+    <div class="alias"><span id="host"></span><input id="a" placeholder="your-name (optional)" aria-label="Custom name" maxlength="32"></div>
+    <button type="submit">Shorten</button>
+    <p class="err" id="err" role="alert"></p>
+    <div id="made" hidden>
+      <b id="madeUrl"></b> <button type="button" class="ghost" id="copyMade">Copy</button>
+    </div>
+  </form>
+
+  <div class="card"><h2>Your links</h2><ul id="list"></ul></div>
+  <div class="card" id="detail" hidden></div>
+
+  <section class="card about" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">About Snaplink</h2>
+    <p>Long links are awkward to share, hard to read out loud and easy to break in a message. Snaplink gives each one a short, tidy address that redirects straight to the original page, and counts every visit along the way.</p>
+    <div class="how">
+      <div><b>1. Paste</b><p>Add any web link, however long.</p></div>
+      <div><b>2. Name it</b><p>Choose your own short name, or leave it blank for a random one.</p></div>
+      <div><b>3. Share and track</b><p>Send it out, then check clicks, daily activity and where visitors came from.</p></div>
+    </div>
+    <ul class="points">
+      <li><b>Custom names.</b> Letters, numbers, dashes and underscores, 3 to 32 characters.</li>
+      <li><b>Click analytics.</b> Total clicks, a seven-day chart and top sources for every link.</li>
+      <li><b>Your list stays with you.</b> Links you make appear in your list on this browser, and you can delete them any time.</li>
+    </ul>
+    <p class="small">Short links are public: anyone who has one can open it. Don’t shorten links to private pages.</p>
+  </section>
+  <footer>Built with Python, FastAPI and PostgreSQL.</footer>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
